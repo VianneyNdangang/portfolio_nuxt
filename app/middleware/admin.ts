@@ -6,6 +6,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     try {
       await refreshSession()
     } catch {
+      if (import.meta.server) return
       return navigateTo('/admin/login')
     }
   }

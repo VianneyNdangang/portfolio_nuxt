@@ -17,6 +17,13 @@ export function useAdminAuth() {
   }))
 
   async function refreshSession(): Promise<AuthSessionState> {
+    // En SSR, on appelle la route Nitro en interne pour éviter tout échec de boucle HTTP externe.
+    if (import.meta.server) {
+      const requestFetch = useRequestFetch()
+      const data = await requestFetch<AuthSessionState>('/api/admin/auth/me')
+      session.value = data
+      return data
+    }
     const { data } = await api.get<AuthSessionState>('/api/admin/auth/me')
     session.value = data
     return data

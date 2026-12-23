@@ -4,7 +4,8 @@ import { sha256Hex, safeCompareHex } from './crypto'
 import { AuthError, ForbiddenError } from './errors'
 
 export const SESSION_COOKIE_NAME = 'vn_session'
-export const SESSION_TTL_MS = 1000 * 60 * 60 * 12
+export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30
+export const SESSION_TTL_MS = SESSION_TTL_SECONDS * 1000
 
 export interface AuthenticatedContext {
   sessionId: number
@@ -30,6 +31,7 @@ export function writeSessionCookie(event: H3Event, rawToken: string, expiresAt: 
     sameSite: 'strict',
     path: '/',
     expires: expiresAt,
+    maxAge: SESSION_TTL_SECONDS,
   })
 }
 
