@@ -78,7 +78,7 @@ useSeoMetaPage({
 <template>
   <div>
     <!-- Hero avec image en arrière-plan -->
-    <section class="relative overflow-hidden min-h-[78vh] md:min-h-[68vh] flex items-end md:items-center bg-bg">
+    <section class="relative overflow-hidden min-h-[78vh] md:min-h-[68vh] flex items-end md:items-center">
       <div
         v-if="primaryPhoto"
         class="pointer-events-none absolute inset-y-0 right-0 z-0 w-full md:w-[58%] lg:w-[46%]"
@@ -125,7 +125,7 @@ useSeoMetaPage({
     </section>
 
     <!-- Compétences en deux blocs -->
-    <section class="bg-bg">
+    <section class="bg-transparent">
       <UiAppMotion class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
         <UiAppSectionHead
           eyebrow="Savoir-faire"
@@ -198,7 +198,7 @@ useSeoMetaPage({
     </section>
 
     <!-- Témoignages et dépôt d'avis -->
-    <section class="border-t border-line bg-surface/50">
+    <section class="border-t border-line bg-surface/35">
       <UiAppMotion class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-24">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <UiAppSectionHead

@@ -28,3 +28,4 @@ Une ligne par décision prise en l'absence d'indication explicite.
 - Les graphiques du tableau de bord admin utilisent `chart.js` et `vue-chartjs` (rendus côté client via `<ClientOnly>` avec squelette `UiAppSkeleton` en fallback).
 - Cache Redis optionnel via `ioredis` (`NUXT_REDIS_ENABLED=true` dans Docker) avec repli gracieux en local si Redis est arrêté, et invalidation automatique lors des écritures administrateur.
 - Conteneurisation multi-stage via `Dockerfile` et orchestration `docker-compose.yml` (Nuxt Nitro, MySQL 8.4 `portfolio_pro` et Redis 7 Alpine).
+- Arrière-plan animé discret en Three.js + GSAP (`ScrollTrigger`) isolé dans `app/components/site/AmbientBackground.vue` (`<ClientOnly>`, désactivé si `prefers-reduced-motion` est actif, ressources WebGL libérées à la destruction).
