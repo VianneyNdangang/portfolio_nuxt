@@ -14,6 +14,8 @@ const localePath = useLocalePath()
 const config = useRuntimeConfig()
 useReveal()
 
+const reviewModalOpen = ref(false)
+
 const { data } = await useFetch<HomePayload>('/api/site/home', {
   key: 'site-home',
 })
@@ -195,14 +197,20 @@ useSeoMetaPage({
       </UiAppMotion>
     </section>
 
-    <!-- Témoignages publiés -->
-    <section v-if="testimonials.length > 0" class="border-t border-line bg-surface/50">
+    <!-- Témoignages et dépôt d'avis -->
+    <section class="border-t border-line bg-surface/50">
       <UiAppMotion class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-24">
-        <UiAppSectionHead
-          eyebrow="Témoignages"
-          :title="t('sections.testimonialsTitle')"
-        />
-        <div class="mt-12 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <UiAppSectionHead
+            eyebrow="Témoignages"
+            :title="t('sections.testimonialsTitle')"
+          />
+          <UiAppButton variant="outline" @click="reviewModalOpen = true">
+            Laisser un avis
+          </UiAppButton>
+        </div>
+
+        <div v-if="testimonials.length > 0" class="mt-12 space-y-8">
           <UiAppCarousel
             :items="testimonials"
             direction="forward"
@@ -249,6 +257,19 @@ useSeoMetaPage({
             </template>
           </UiAppCarousel>
         </div>
+        <p v-else class="mt-8 text-sm text-ink-muted border-l border-line-gold pl-4 max-w-xl">
+          On a collaboré sur un projet web ou graphique ? Tu peux partager ton retour ci-dessus. Il sera affiché après relecture.
+        </p>
+
+        <UModal
+          v-model:open="reviewModalOpen"
+          title="Laisser un avis"
+          description="Ton retour est relu avant d’être affiché sur le site."
+        >
+          <template #body>
+            <SiteTestimonialForm @submitted="reviewModalOpen = false" />
+          </template>
+        </UModal>
       </UiAppMotion>
     </section>
 

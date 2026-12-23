@@ -1,13 +1,9 @@
 <script setup lang="ts">
 import { testimonialSubmitSchema } from '~~/shared/schemas/interactions'
 
-const ratingOptions = [
-  { label: '5 / 5', value: 5 },
-  { label: '4 / 5', value: 4 },
-  { label: '3 / 5', value: 3 },
-  { label: '2 / 5', value: 2 },
-  { label: '1 / 5', value: 1 },
-]
+const emit = defineEmits<{
+  submitted: []
+}>()
 
 const api = useApi()
 const { notifySuccess, notifyError } = useAppToast()
@@ -37,6 +33,7 @@ async function submit() {
     form.body = ''
     form.website = ''
     form.startedAt = Date.now()
+    emit('submitted')
   } catch (err: unknown) {
     const msg = getApiErrorMessage(err, 'Impossible d’enregistrer ton avis.')
     errorMessage.value = msg
@@ -66,7 +63,10 @@ async function submit() {
         </UiAppField>
       </div>
       <UiAppField label="Note (1 à 5)" name="rating" for-id="testi-rating">
-        <UiAppSelect id="testi-rating" v-model="form.rating" :items="ratingOptions" />
+        <div class="flex items-center gap-3">
+          <UiAppRating id="testi-rating" v-model="form.rating" :length="5" />
+          <span class="text-xs text-gold">{{ form.rating }} / 5</span>
+        </div>
       </UiAppField>
       <UiAppField label="Ton retour" name="body" for-id="testi-body">
         <UiAppTextarea id="testi-body" v-model="form.body" :rows="4" />
