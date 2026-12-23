@@ -1,0 +1,10 @@
+import withNuxt from './.nuxt/eslint.config.mjs'
+
+export default withNuxt({
+  rules: {
+    'no-console': ['warn', { allow: ['error', 'warn'] }],
+    '@typescript-eslint/no-explicit-any': 'error',
+    'vue/multi-word-component-names': 'off',
+    'vue/html-self-closing': 'off',
+  },
+})

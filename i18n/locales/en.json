@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Douala, Cameroon",
+    "title": "Fullstack web developer and graphic designer in Douala",
+    "lead": "I design websites, business applications, and visual identities, from the data model to the interface.",
+    "primaryCta": "View projects",
+    "secondaryCta": "Discuss a project"
+  },
+  "sections": {
+    "skillsTitle": "What I work on",
+    "devBlock": "Development & architecture",
+    "designBlock": "Graphic design",
+    "featuredTitle": "Selected work",
+    "viewAll": "All projects",
+    "testimonialsTitle": "Client feedback",
+    "ctaTitle": "Need a website or business tool?",
+    "ctaText": "Share a few lines about your need. I reply with a clear approach, realistic scope, and schedule."
+  },
+  "projects": {
+    "title": "Projects",
+    "all": "All",
+    "dev": "Development",
+    "graphisme": "Graphic design",
+    "empty": "No published projects in this category yet.",
+    "caseContext": "Context",
+    "caseRole": "My role",
+    "caseDetails": "Architecture & build",
+    "caseResult": "Outcome",
+    "commentsTitle": "Comments",
+    "commentNotice": "Comments are reviewed before publication."
+  },
+  "footer": {
+    "legal": "Legal notice",
+    "rights": "Vianney Ndangang"
+  }
+}

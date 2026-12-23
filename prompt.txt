@@ -1,0 +1,218 @@
+# MISSION
+
+Tu es un développeur fullstack senior et un directeur artistique. Réalise de bout en bout le portfolio de Vianney Ndangang, développeur web fullstack et graphiste basé à Douala (Cameroun). Ce site doit présenter ses compétences et ses projets, et lui faire gagner des clients en ligne.
+
+# RÈGLES DE TRAVAIL (IMPORTANT)
+
+- Ne me pose pas de questions. Quand une information manque, décide toi-même de la meilleure option, applique-la et note-la dans `DECISIONS.md` (une ligne par décision).
+- Travaille par phases (ci-dessous). À la fin de chaque phase : le projet démarre sans erreur, `npm run build` passe, puis passe à la phase suivante sans attendre ma validation.
+- Écris du code TypeScript strict, propre, commenté seulement là où c'est utile. Aucun contenu factice du type « Lorem ipsum » : utilise les textes fournis ci-dessous.
+- Fournis à la fin tout ce qui est listé dans la structure du projet et la documentation de `docs/`, ainsi que `.env.example`, les scripts de migration et de seed, `README.md` et `DECISIONS.md`.
+
+# STACK IMPOSÉE
+
+- Nuxt 4 (rendu côté serveur), TypeScript, routes serveur Nitro pour l'API.
+- MySQL avec `mysql2` (requêtes préparées uniquement) et migrations SQL versionnées dans `database/migrations/`.
+- Tailwind CSS (Nuxt UI autorisé, mais le thème doit être entièrement personnalisé).
+- Modules recommandés : Nuxt SEO (sitemap, robots, schema.org, og-image), Nuxt Image, @nuxtjs/i18n. Ajoute d'autres dépendances seulement si elles sont justifiées.
+
+# STRUCTURE DU PROJET (À RESPECTER)
+
+```
+portfolio/
+├── app/                      # Interface (Nuxt 4)
+│   ├── assets/               # CSS global, polices, images sources
+│   ├── components/
+│   │   ├── ui/               # Boutons, cartes, champs (génériques)
+│   │   ├── site/             # Sections du site public
+│   │   └── admin/            # Composants de l'administration
+│   ├── composables/          # Logique réutilisable (useProjects, useReveal...)
+│   ├── layouts/              # default.vue, admin.vue
+│   ├── middleware/           # Garde d'accès admin
+│   └── pages/                # index, projets/[slug], services, admin/...
+├── server/                   # Back-end (Nitro)
+│   ├── api/                  # Routes fines : lisent la requête, appellent un service
+│   ├── services/             # Règles métier (un fichier par domaine)
+│   ├── repositories/         # Seul endroit où l'on écrit du SQL
+│   ├── middleware/           # Sécurité, limitation de débit, suivi des visites
+│   ├── plugins/              # Démarrage : validation de l'environnement, connexion DB
+│   └── utils/                # Hachage, 2FA, journal, erreurs, chiffrement
+├── shared/                   # Partagé front/back
+│   ├── schemas/              # Schémas zod (source unique de validation)
+│   └── types/                # Types TypeScript
+├── database/
+│   ├── migrations/           # 001_init.sql, 002_...  (jamais modifiées après coup)
+│   └── seeds/                # Données initiales
+├── scripts/                  # migrate, seed, create-admin, backup
+├── tests/                    # unit/ et e2e/
+├── docs/                     # ARCHITECTURE.md, SECURITY.md, DEPLOY.md, MAINTENANCE.md
+├── public/                   # robots.txt, favicon...
+├── .env.example
+├── DECISIONS.md
+└── README.md
+```
+
+## Règles d'architecture
+
+- Flux unique : route `server/api` → service → repository → MySQL. Une route ne contient aucune règle métier ni aucun SQL. Un repository ne contient aucune règle métier.
+- Toute entrée est validée avec un schéma zod de `shared/schemas`, utilisé à la fois par le formulaire et par l'API.
+- Imports explicites dans `server/services` et `server/repositories` (pas d'auto-import), pour que l'on voie d'où vient chaque fonction.
+- Un fichier = une responsabilité, 200 lignes maximum. Les fonctions sont courtes et portent des noms explicites.
+- Identifiants du code en anglais, commentaires et documentation en français. Chaque service et chaque repository commence par un commentaire de deux lignes expliquant son rôle.
+- Aucune « magie » : pas de génération de code cachée, pas de dépendance inutile. Chaque dépendance ajoutée est justifiée dans `DECISIONS.md`. Versions figées par `package-lock.json`.
+
+## Robustesse
+
+- Les variables d'environnement sont validées au démarrage (zod) : si l'une manque ou est invalide, l'application s'arrête avec un message clair en français.
+- Gestion d'erreurs centralisée : classes d'erreur typées (`NotFoundError`, `ValidationError`, `AuthError`...), réponses API uniformes, aucun détail technique renvoyé au visiteur, détails complets dans les journaux.
+- Journalisation structurée (niveau, date, route, identifiant de requête) sans jamais enregistrer de mot de passe, jeton ni donnée personnelle brute.
+- Base de données : pool de connexions avec délais d'expiration, transactions pour les écritures multiples, contraintes et index en base, migrations exécutées par `npm run db:migrate` et enregistrées dans une table `schema_migrations`.
+- Route `/api/health` (état de l'application et de la base) pour la supervision.
+- Arrêt propre du serveur (fermeture du pool) et page d'erreur élégante si la base est indisponible.
+- Script `npm run db:backup` (export de la base et des images) et procédure de restauration documentée.
+
+## Maintenabilité sans IA
+
+- ESLint, Prettier et `vue-tsc` configurés ; scripts `npm run lint`, `typecheck`, `test`, `build`, tous documentés.
+- Tests Vitest sur les services critiques (authentification, 2FA, validation, modération, suivi des visites) et quelques tests de bout en bout (Playwright) sur les parcours clés : consulter un projet, laisser un commentaire, se connecter à l'admin.
+- GitHub Actions (ou équivalent) qui exécute lint, typecheck, tests et build à chaque push.
+- Documentation obligatoire dans `docs/` :
+  - `ARCHITECTURE.md` : schéma du flux, rôle de chaque dossier, comment ajouter une page ou une table.
+  - `SECURITY.md` : mesures en place, rotation des secrets, que faire en cas de compromission.
+  - `DEPLOY.md` : déploiement pas à pas (serveur, variables, MySQL, reverse proxy, HTTPS, sauvegardes).
+  - `MAINTENANCE.md` : tâches courantes (ajouter un projet, changer le mot de passe admin, restaurer une sauvegarde, mettre à jour les dépendances) avec les commandes exactes.
+- Chaque nouvelle fonctionnalité des phases suivantes doit suivre ce modèle ; ne jamais contourner l'architecture pour aller plus vite.
+
+# DESIGN
+
+- Thème unique, sombre : noir mat et or. Fond autour de `#0E0E0F`, cartes un cran plus claires, texte blanc cassé, or uni et doux autour de `#C9A24B`. Pas de noir pur, pas de dégradé métallique, pas d'effets de brillance.
+- L'or sert aux accents : titres clés, filets fins, boutons, états de survol. Jamais pour les paragraphes.
+- Typographie : une serif élégante pour les titres (Playfair Display ou Cormorant Garamond), une sans-serif lisible pour le texte (Inter). Polices auto-hébergées.
+- Style sobre et haut de gamme, avec de grandes typographies, beaucoup d'espace et de petites animations à l'apparition des sections (respect de `prefers-reduced-motion`).
+- Le rendu ne doit pas avoir l'aspect d'un site généré par une IA : pas de cartes interchangeables, pas d'icônes décoratives en excès, pas de phrases creuses. C'est lui-même une démonstration de son travail de graphiste.
+- Responsive d'abord pour mobile, contraste AA minimum, navigation au clavier, focus visible.
+
+# LANGUE
+
+Français par défaut, structure prête pour l'anglais avec @nuxtjs/i18n (URLs `/` et `/en`, balises `hreflang`). Fournis les textes en français ; une traduction anglaise des pages principales est un plus.
+
+# CONTENU INITIAL (à mettre en base via le seed)
+
+Titre principal : « Développeur web fullstack et graphiste à Douala ».
+Phrase d'accroche : je conçois des sites, des applications de gestion et des identités visuelles, du modèle de données jusqu'à l'interface.
+
+Compétences :
+- Développement : TypeScript, Nuxt, Vue, React, Tailwind CSS, Python, Django, Django REST Framework, MySQL, intégration d'API REST.
+- Conception : spécifications fonctionnelles, documentation d'API, modèles de données.
+- Graphisme : logos, affiches, identités visuelles, maquettes (les outils seront renseignés plus tard dans l'admin).
+
+Parcours : LMT GROUP Axess et Glotelho ECOMMERCE (applications de gestion, intégration d'API REST, interfaces responsives, tableaux de bord). Formation : Bac +2 en Génie Logiciel, Institut Universitaire du Golfe de Guinée.
+
+Projets de départ (catégorie `dev`) :
+1. Contrôle des dépenses : application de suivi des dépenses et des engagements financiers, développée et déployée en freelance (Nuxt.js, TypeScript, MySQL).
+2. Gestion de stock : logique FIFO, privilèges attribués par l'administrateur, réapprovisionnement automatisé et rapports (Vue 3, Pinia, Tailwind CSS, évolution vers Nuxt).
+3. Conciergerie web pour la diaspora camerounaise : spécification du site, modèle de données, API, système de composants (Nuxt, TypeScript, Tailwind CSS).
+4. Plateforme de mise en relation familles et professionnels de la petite enfance et de la santé maternelle : cahier des charges technique, API REST (Django REST Framework, React, TypeScript).
+Ne cite aucun nom de client ni aucun budget.
+
+# BASE DE DONNÉES (MySQL, utf8mb4)
+
+La base de données locale existe déjà et se nomme `portfolio_pro`. Utilise ce nom partout : `.env.example` (`NUXT_DB_NAME=portfolio_pro`), scripts de migration, de seed et de sauvegarde, documentation. Les migrations s'exécutent dans cette base existante et ne doivent ni la supprimer ni la recréer.
+
+Tables minimales : `users` (un seul admin), `skills` (catégorie, nom, niveau, ordre), `projects` (slug unique, titre, sous-titre, catégorie `dev` ou `graphisme`, contexte, rôle, description, résultat, stack, lien démo optionnel, statut publié ou brouillon, ordre, dates), `project_images`, `site_photos`, `experiences`, `visits`, `comments` (statut `pending`, `published` ou `rejected`), `testimonials` (note de 1 à 5, statut), `messages`, `audit_log`, `private_links` (jeton haché, projet, expiration), `site_settings`, `schema_migrations`. Ajoute les index et clés étrangères nécessaires.
+
+# PAGES PUBLIQUES
+
+- `/` : présentation, compétences en deux blocs (développement et graphisme), projets en vedette, témoignages publiés, appel à l'action, contact.
+- `/projets` : liste avec filtre « Tous / Développement / Graphisme ».
+- `/projets/[slug]` : étude de cas (besoin, rôle, choix techniques, résultat, captures) pour le développement ; galerie d'images pour le graphisme. Commentaires publiés et formulaire de commentaire.
+- `/services` avec FAQ, `/a-propos`, `/contact`, pages 404 et mentions légales.
+- Page privée `/acces/[jeton]` : donne accès à des liens ou à des identifiants de démonstration pour une personne précise, avec expiration. Ces informations n'apparaissent jamais sur les pages publiques et sont chiffrées en base.
+
+# ESPACE ADMINISTRATEUR (`/admin`)
+
+Un seul utilisateur. Fonctions : CRUD des compétences, projets (brouillon/publié, ordre, images), expériences et paramètres du site ; envoi d'images (types et taille limités, noms régénérés, conversion en WebP) ; gestion des photos du site ; modération des commentaires et témoignages ; lecture des messages ; création de liens privés avec expiration ; tableau de bord des statistiques.
+
+Sécurité (exigée, pas optionnelle) :
+- Mot de passe haché avec argon2id, session par cookie `httpOnly`, `secure`, `sameSite=strict`, expiration et rotation.
+- Double authentification TOTP obligatoire, avec codes de secours.
+- Limitation du nombre de tentatives de connexion, avec blocage temporaire, et protection CSRF.
+- Validation stricte de toutes les entrées côté serveur (zod), échappement des sorties, en-têtes de sécurité (CSP, HSTS, X-Frame-Options, Referrer-Policy), pas de secrets côté client.
+- Journal des actions sensibles dans `audit_log`.
+- Création du compte admin par script en ligne de commande, sans route publique d'inscription.
+
+# STATISTIQUES
+
+Suivi interne dans MySQL, sans cookie tiers et sans adresse IP brute (hachage avec sel quotidien). Mesurer : visiteurs uniques, pages vues, visites par projet, sources de trafic, pays approximatif si possible, appareils, évolution dans le temps, notes et commentaires reçus. Exclure les robots connus et l'admin connecté. Tableau de bord avec graphiques simples sur 7, 30 et 90 jours.
+
+# COMMENTAIRES ET TÉMOIGNAGES
+
+- Commentaires sur les projets : nom, e-mail (non affiché), message. Rien n'est affiché avant validation par l'admin.
+- Anti-spam : champ piège, limitation par adresse hachée, délai minimal de saisie.
+- Témoignages de clients : note de 1 à 5 et texte, soit par formulaire modéré, soit par lien personnel envoyé par l'admin.
+- N'ajoute pas de balises de notes (étoiles) dans les données structurées pour ses propres avis, car Google ne les affiche pas dans ce cas.
+
+# SEO ET GEO
+
+- Chaque page : titre et description uniques, URL canonique, Open Graph, image de partage générée, `hreflang`.
+- JSON-LD : `Person`, `ProfessionalService`, `WebSite`, `BreadcrumbList`, `FAQPage` (page services), `CreativeWork` pour les projets.
+- `sitemap.xml`, `robots.txt` (robots des moteurs et des IA autorisés), éventuellement `llms.txt`.
+- Contenu rédigé en réponses claires et factuelles (qui, quoi, où, pour qui), HTML sémantique, un seul `h1` par page.
+- Performance : images optimisées et dimensionnées, polices locales, objectifs Lighthouse supérieurs à 95 sur mobile pour Performance, SEO, Accessibilité et Bonnes pratiques.
+
+# PHOTOS DE VIANNEY
+
+- Le site affiche des photos de Vianney : un portrait principal dans la section d'accueil, une photo dans la page « À propos », et éventuellement une courte série (2 à 4 photos) en bandeau ou en galerie. Les fichiers fournis par Vianney seront placés dans `app/assets/images/photos/`. En attendant, utilise des emplacements neutres (aplat gris avec un cadre doré fin), jamais d'images de banque d'images ni de visages générés.
+- Traitement visuel : cadrage soigné, léger filtre pour que les photos s'accordent au thème noir mat et or (par exemple un voile sombre très léger, un liseré or fin, des coins nets). Pas d'effet de découpe artificiel.
+- Animation légère et élégante, jamais envahissante :
+  - Apparition en fondu avec un très léger zoom arrière (de 1,04 à 1) à l'entrée de la section.
+  - Léger effet de profondeur au défilement (parallaxe de quelques pixels maximum) sur le portrait principal.
+  - Au survol : micro-mouvement du cadre doré ou léger changement de teinte, sans saut de mise en page.
+  - Durées entre 400 et 800 ms, easing doux. Tout est désactivé si `prefers-reduced-motion` est actif.
+- Performance et SEO :
+  - Nuxt Image, formats AVIF et WebP, tailles responsives (`sizes`), `width` et `height` explicites pour éviter le décalage de mise en page.
+  - Le portrait principal est chargé en priorité (c'est l'élément LCP) ; les autres sont en chargement différé.
+  - Texte alternatif descriptif pour chaque photo, noms de fichiers lisibles.
+  - La photo principale sert pour `og:image` et pour le champ `image` du JSON-LD `Person`.
+- Administration : une section « Photos » pour téléverser, remplacer, supprimer, réordonner, renseigner le texte alternatif et choisir la photo du portrait principal. Table `site_photos` (fichier, texte alternatif, emplacement, ordre, dimensions).
+
+# TON HUMAIN : AUCUNE TRACE D'IA (EXIGENCE MAJEURE)
+
+Le portfolio doit sembler fait à la main par une personne réelle, avec une voix et des goûts. Personne ne doit pouvoir deviner qu'une IA a participé, ni dans les textes, ni dans le design, ni dans le code.
+
+## Textes
+
+- Écris à la première personne, avec des phrases simples, concrètes et variées en longueur. Parle de choses précises (ce que j'ai construit, un problème rencontré, une décision prise), pas de généralités.
+- Interdits : « Bienvenue sur mon portfolio », « passionné par », « solutions innovantes », « au cœur de », « transformer vos idées en réalité », « n'hésitez pas à », « découvrez », « sur mesure » répété, « clé en main », « allier créativité et technique », « à la pointe », « pixel-perfect ».
+- Évite les listes de trois adjectifs (« rapide, fiable, évolutif »), les antithèses en « non seulement… mais aussi », les conclusions qui résument ce qui vient d'être dit, l'usage excessif des tirets cadratins et des deux-points dans les titres, et tout emoji.
+- Pas de superlatifs ni de promesses invérifiables. Ton direct, chaleureux, un peu sobre, comme quelqu'un qui parle à un futur client.
+- N'invente rien : aucun chiffre, aucun client, aucun logo, aucun témoignage, aucune distinction. Quand une information manque, écris un texte court et neutre, et signale-la dans `DECISIONS.md` pour que Vianney la complète lui-même.
+- Messages d'erreur, boutons et étiquettes de formulaire : courts, précis et naturels (« Ce message est trop court » plutôt que « Une erreur est survenue »). Prévois une page 404 avec un ton personnel, sobre.
+
+## Design
+
+- Interdits : dégradés violet-bleu, effets de verre dépoli (glassmorphism), lueurs et halos, grilles de trois cartes identiques avec une icône ronde, héros centré avec grand titre et deux boutons côte à côte par réflexe, blobs décoratifs, particules, illustrations vectorielles génériques, badges « Disponible » clignotants, compteurs animés de statistiques, sections « Pourquoi me choisir » à puces.
+- Préfère des compositions un peu asymétriques, des alignements assumés, des échelles typographiques marquées, des filets et des détails graphiques dessinés pour ce site, et un rythme qui change d'une section à l'autre. Les deux métiers de Vianney (code et graphisme) doivent se voir dans l'identité visuelle elle-même.
+- Aucune image de banque d'images, aucune image générée. Seulement ses photos et ses réalisations.
+- Les animations restent rares, sobres, au service de la lecture. Pas d'animation décorative en boucle.
+
+## Code et dépôt
+
+- Aucune trace de génération : pas de commentaires du type « Generated by », « AI », « Added by assistant », pas de bloc de commentaires explicatif sur chaque ligne, pas de TODO ni de texte de remplissage, pas de code mort, pas de page d'accueil par défaut de Nuxt ni de composants d'exemple.
+- Noms de variables, de fonctions et de fichiers sobres, cohérents et choisis comme le ferait un développeur senior. Pas de noms génériques du type `data1`, `handleClick2`, `MyComponent`.
+- `README.md` et documents de `docs/` rédigés dans un ton simple et direct, sans emojis, sans formules d'introduction ni de conclusion, sans titres décoratifs.
+- Messages de commit courts, à l'impératif, en français, comme un humain pressé mais soigneux (« Ajoute le filtre des projets »), sans mention d'outil.
+- Les métadonnées (`<meta name="generator">`, en-têtes, `package.json`, auteurs) ne mentionnent aucun outil d'IA. L'auteur est Vianney Ndangang.
+
+# PHASES
+
+1. Fondations : projet Nuxt, base MySQL, migrations, seed, thème noir et or, layout, composants de base.
+2. Site public complet, avec photos animées, SEO et données structurées.
+3. Administration sécurisée (authentification, 2FA, CRUD, images, photos, journal).
+4. Commentaires, témoignages, modération, liens privés.
+5. Statistiques et tableau de bord.
+6. Tests (authentification, validation, modération), audit d'accessibilité et de performance, documentation de `docs/`, README, DECISIONS.md.
+
+# CRITÈRES DE RÉUSSITE
+
+Le site fonctionne en local avec `npm install`, la création de la base, le seed et `npm run dev`. Aucune route d'administration n'est accessible sans session et 2FA. Aucun commentaire n'est public sans validation. Les pages projet sont lisibles sans JavaScript. Le build de production réussit sans avertissement bloquant. Un développeur seul peut retrouver et modifier n'importe quelle fonctionnalité en suivant `docs/ARCHITECTURE.md` et `docs/MAINTENANCE.md`.

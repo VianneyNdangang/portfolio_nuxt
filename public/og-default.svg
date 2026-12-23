@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0E0E0F"/>
+  <rect x="48" y="48" width="1104" height="534" stroke="#C9A24B" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="96" y1="210" x2="176" y2="210" stroke="#C9A24B" stroke-width="2"/>
+  <text x="96" y="290" fill="#F2EFEA" font-family="Georgia, serif" font-size="68" font-weight="400">Vianney Ndangang</text>
+  <text x="96" y="362" fill="#C9A24B" font-family="Georgia, serif" font-size="34" font-style="italic">Développeur web fullstack et graphiste à Douala</text>
+  <text x="96" y="468" fill="#A9A59D" font-family="Arial, sans-serif" font-size="22">Sites web, applications de gestion, API REST et identités visuelles.</text>
+</svg>

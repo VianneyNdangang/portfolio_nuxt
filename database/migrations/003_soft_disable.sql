@@ -1,0 +1,11 @@
+-- Désactivation douce : aucune donnée n'est supprimée physiquement.
+
+ALTER TABLE skills ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE experiences ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE projects ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE project_images ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE site_photos ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE comments ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE testimonials ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE messages ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE private_links ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;

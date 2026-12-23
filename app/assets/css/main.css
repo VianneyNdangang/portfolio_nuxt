@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --color-gold-50: #faf6eb;
+  --color-gold-100: #f3e9cb;
+  --color-gold-200: #e7d296;
+  --color-gold-300: #d9b864;
+  --color-gold-400: #c9a24b;
+  --color-gold-500: #b88f38;
+  --color-gold-600: #99732b;
+  --color-gold-700: #785724;
+  --color-gold-800: #634623;
+  --color-gold-900: #543b21;
+  --color-gold-950: #301f0f;
+
+  --color-obsidian-50: #f2efea;
+  --color-obsidian-100: #e4e0d8;
+  --color-obsidian-200: #cbc6bc;
+  --color-obsidian-300: #a9a59d;
+  --color-obsidian-400: #87837b;
+  --color-obsidian-500: #696660;
+  --color-obsidian-600: #4f4d49;
+  --color-obsidian-700: #363638;
+  --color-obsidian-800: #1c1c1f;
+  --color-obsidian-900: #151517;
+  --color-obsidian-950: #0e0e0f;
+
+  --color-bg: #0e0e0f;
+  --color-surface: #151517;
+  --color-surface-raised: #1c1c1f;
+  --color-ink: #f2efea;
+  --color-ink-muted: #a9a59d;
+  --color-gold: #c9a24b;
+  --color-gold-soft: #d4b46a;
+  --color-line: rgba(242, 239, 234, 0.11);
+  --color-line-gold: rgba(201, 162, 75, 0.32);
+
+  --font-serif: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root,
+.dark {
+  --ui-bg: #0e0e0f;
+  --ui-bg-muted: #151517;
+  --ui-bg-elevated: #1c1c1f;
+  --ui-bg-accented: #242428;
+  --ui-bg-inverted: #f2efea;
+
+  --ui-text: #f2efea;
+  --ui-text-dimmed: #87837b;
+  --ui-text-muted: #a9a59d;
+  --ui-text-toned: #cbc6bc;
+  --ui-text-highlighted: #f2efea;
+  --ui-text-inverted: #0e0e0f;
+
+  --ui-border: rgba(242, 239, 234, 0.11);
+  --ui-border-muted: rgba(242, 239, 234, 0.08);
+  --ui-border-accented: rgba(201, 162, 75, 0.34);
+  --ui-border-inverted: #f2efea;
+
+  --ui-primary: #c9a24b;
+  --ui-radius: 0.300rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+.editorial-rule {
+  height: 1px;
+  background-color: var(--color-line-gold);
+}
+
+.carousel-full-bleed {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  overflow-x: clip;
+}
+
+.carousel-edge-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.photo-reveal {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-reveal.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.photo-frame {
+  position: relative;
+  border: 1px solid rgba(201, 162, 75, 0.34);
+  border-radius: 1rem;
+  background-color: #18181b;
+  overflow: hidden;
+}
+
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 14, 15, 0.14);
+  pointer-events: none;
+  transition: background-color 480ms ease;
+}
+
+.photo-frame:hover::after {
+  background: rgba(14, 14, 15, 0.04);
+}
+
+.photo-frame-accent {
+  position: absolute;
+  inset: -6px 6px 6px -6px;
+  border: 1px solid rgba(201, 162, 75, 0.22);
+  border-radius: 1rem;
+  pointer-events: none;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame-wrap:hover .photo-frame-accent {
+  transform: translate(3px, -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-section,
+  .photo-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .photo-frame::after,
+  .photo-frame-accent {
+    transition: none !important;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background: var(--color-gold);
+  color: var(--color-bg);
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

@@ -1,0 +1,21 @@
+# Vianney Ndangang
+
+Développeur web fullstack et graphiste basé à Douala, Cameroun.
+
+## Activité
+Je conçois et développe des sites web, des applications de gestion, des API REST et des identités visuelles (logos, affiches, maquettes).
+
+## Stack technique
+TypeScript, Nuxt, Vue 3, React, Tailwind CSS, Python, Django, Django REST Framework, MySQL.
+
+## Parcours
+Expérience chez LMT GROUP Axess et Glotelho ECOMMERCE (applications de gestion, intégration d'API REST, interfaces responsives, tableaux de bord).
+Formation : Bac +2 en Génie Logiciel, Institut Universitaire du Golfe de Guinée.
+
+## Pages principales
+- `/` : Accueil, présentation, compétences, projets en vedette, témoignages et contact
+- `/projets` : Réalisations filtrables par catégorie (Développement, Graphisme)
+- `/services` : Prestations et questions fréquentes
+- `/a-propos` : Parcours, méthode de travail et formation
+- `/contact` : Formulaire de prise de contact
+- `/mentions-legales` : Informations légales et gestion des données

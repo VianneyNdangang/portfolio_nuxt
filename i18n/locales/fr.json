@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "services": "Services",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Douala, Cameroun",
+    "title": "Développeur web fullstack et graphiste à Douala",
+    "lead": "Je conçois des sites, des applications de gestion et des identités visuelles, du modèle de données jusqu’à l’interface.",
+    "primaryCta": "Voir mes projets",
+    "secondaryCta": "Parler de ton projet"
+  },
+  "sections": {
+    "skillsTitle": "Ce que je fais au quotidien",
+    "devBlock": "Développement & conception",
+    "designBlock": "Graphisme",
+    "featuredTitle": "Projets récents",
+    "viewAll": "Tous les projets",
+    "testimonialsTitle": "Retours clients",
+    "ctaTitle": "Un site ou un outil métier à cadrer ?",
+    "ctaText": "Explique-moi le besoin en quelques lignes. Je réponds avec une approche claire, un périmètre réaliste et une estimation."
+  },
+  "projects": {
+    "title": "Projets",
+    "all": "Tous",
+    "dev": "Développement",
+    "graphisme": "Graphisme",
+    "empty": "Aucun projet publié dans cette catégorie pour le moment.",
+    "caseContext": "Le besoin",
+    "caseRole": "Mon rôle",
+    "caseDetails": "Architecture & réalisation",
+    "caseResult": "Résultat",
+    "commentsTitle": "Commentaires",
+    "commentNotice": "Les commentaires sont relus avant publication."
+  },
+  "footer": {
+    "legal": "Mentions légales",
+    "rights": "Vianney Ndangang"
+  }
+}
