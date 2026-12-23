@@ -7,15 +7,6 @@ defineProps<{
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const menuOpen = ref(false)
-const route = useRoute()
-
-watch(
-  () => route.path,
-  () => {
-    menuOpen.value = false
-  },
-)
 
 const navItems = computed<NavigationMenuItem[]>(() => [
   { label: t('nav.projects'), to: localePath('/projets') },
@@ -26,55 +17,60 @@ const navItems = computed<NavigationMenuItem[]>(() => [
 </script>
 
 <template>
-  <header class="border-b border-line bg-bg/95 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between gap-6">
+  <UHeader
+    :to="localePath('/')"
+    mode="slideover"
+    toggle-side="right"
+    :menu="{
+      side: 'right',
+      overlay: true,
+      ui: {
+        overlay: 'bg-black/60',
+        content: 'w-[78vw] max-w-xs bg-surface border-l border-line',
+      },
+    }"
+    class="bg-bg/95 border-b border-line backdrop-blur-sm"
+    :ui="{
+      root: 'sticky top-0 z-40 border-b border-line bg-bg/95',
+      container: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20',
+      toggle: 'text-ink hover:text-gold',
+      content: 'w-[78vw] max-w-xs bg-surface border-l border-line',
+    }"
+  >
+    <template #left>
       <NuxtLink
         :to="localePath('/')"
-        class="flex items-center gap-3 text-ink hover:text-gold transition-colors shrink-0"
+        class="flex items-center gap-2.5 sm:gap-3 text-ink hover:text-gold transition-colors shrink-0"
       >
         <span class="w-8 h-8 rounded-lg border border-line-gold flex items-center justify-center text-xs font-semibold text-gold">
           VN
         </span>
-        <span class="text-lg font-semibold tracking-tight">
+        <span class="text-base sm:text-lg font-semibold tracking-tight truncate max-w-[170px] sm:max-w-none">
           {{ settings.siteTitle || 'Vianney Ndangang' }}
         </span>
       </NuxtLink>
+    </template>
 
-      <div class="hidden md:flex items-center gap-5 flex-1 justify-end">
+    <UiAppNavMenu
+      :items="navItems"
+      highlight
+      aria-label="Navigation principale"
+    />
+
+    <template #right>
+      <SiteLanguageSwitch />
+    </template>
+
+    <template #body>
+      <div class="py-4">
         <UiAppNavMenu
           :items="navItems"
-          highlight
-          aria-label="Navigation principale"
+          orientation="vertical"
+          variant="pill"
+          aria-label="Navigation mobile"
+          class="w-full"
         />
-        <SiteLanguageSwitch />
       </div>
-
-      <div class="flex md:hidden items-center gap-3">
-        <SiteLanguageSwitch />
-        <UiAppButton
-          variant="outline"
-          size="sm"
-          class="uppercase tracking-[0.16em]"
-          :aria-expanded="menuOpen"
-          aria-controls="mobile-nav"
-          @click="menuOpen = !menuOpen"
-        >
-          {{ menuOpen ? 'Fermer' : 'Menu' }}
-        </UiAppButton>
-      </div>
-    </div>
-
-    <div
-      v-if="menuOpen"
-      id="mobile-nav"
-      class="md:hidden border-t border-line bg-surface px-4 py-4"
-    >
-      <UiAppNavMenu
-        :items="navItems"
-        orientation="vertical"
-        aria-label="Navigation mobile"
-        class="w-full"
-      />
-    </div>
-  </header>
+    </template>
+  </UHeader>
 </template>

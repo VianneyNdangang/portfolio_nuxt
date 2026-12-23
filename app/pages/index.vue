@@ -76,7 +76,7 @@ useSeoMetaPage({
 <template>
   <div>
     <!-- Hero avec image en arrière-plan -->
-    <section class="relative overflow-hidden min-h-[68vh] flex items-center bg-bg">
+    <section class="relative overflow-hidden min-h-[78vh] md:min-h-[68vh] flex items-end md:items-center bg-bg">
       <div
         v-if="primaryPhoto"
         class="pointer-events-none absolute inset-y-0 right-0 z-0 w-full md:w-[58%] lg:w-[46%]"
@@ -89,13 +89,13 @@ useSeoMetaPage({
           :height="primaryPhoto.height || 1351"
           loading="eager"
           fetchpriority="high"
-          class="w-full h-full object-cover object-top opacity-70"
+          class="w-full h-full object-cover object-top opacity-80 md:opacity-70"
         />
-        <div class="absolute inset-0 bg-gradient-to-r from-bg via-bg/55 to-bg/20" />
-        <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/45" />
+        <div class="hidden md:block absolute inset-0 bg-gradient-to-r from-bg via-bg/55 to-bg/20" />
+        <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/65 md:via-transparent to-transparent" />
       </div>
 
-      <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-64 pb-12 sm:pt-72 md:py-28">
         <UiAppMotion immediate :y="22" :duration="0.7" class="max-w-2xl">
           <p class="text-xs uppercase tracking-[0.22em] text-gold mb-6">
             {{ settings?.location || t('hero.eyebrow') }}

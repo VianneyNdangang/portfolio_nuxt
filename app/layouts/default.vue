@@ -6,12 +6,12 @@ const settings = computed(() => settingsData.value?.settings || {})
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-bg text-ink">
+  <div class="min-h-dvh flex flex-col bg-bg text-ink overflow-x-clip">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <SiteHeader :settings="settings" />
-    <main id="main-content" class="flex-1">
+    <UMain id="main-content" class="flex-1 w-full min-w-0">
       <slot />
-    </main>
+    </UMain>
     <SiteFooter :settings="settings" />
   </div>
 </template>
