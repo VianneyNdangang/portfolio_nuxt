@@ -26,6 +26,17 @@ const devSkills = computed(() => skills.value.filter((s) => s.category === 'dev'
 const designSkills = computed(() => skills.value.filter((s) => s.category === 'graphisme'))
 const featuredProjects = computed(() => data.value?.projects || [])
 const testimonials = computed(() => data.value?.testimonials || [])
+// Répète les témoignages si peu nombreux pour garantir une boucle continue fluide dans Embla.
+const loopedTestimonials = computed(() => {
+  const list = testimonials.value
+  if (list.length === 0) return []
+  const minItems = 8
+  const repeated: Testimonial[] = []
+  while (repeated.length < minItems) {
+    repeated.push(...list)
+  }
+  return repeated
+})
 const primaryPhoto = computed(
   () =>
     data.value?.photos?.find((p) => p.isPrimary) ||
@@ -210,49 +221,53 @@ useSeoMetaPage({
           </UiAppButton>
         </div>
 
-        <div v-if="testimonials.length > 0" class="mt-12 space-y-8">
+        <div v-if="testimonials.length > 0" class="mt-12 space-y-6">
           <UiAppCarousel
-            :items="testimonials"
+            :items="loopedTestimonials"
             direction="forward"
             :speed="0.32"
             :dots="false"
-            item-class="basis-[85%] sm:basis-[60%] md:basis-[44%] lg:basis-[34%] pe-8"
+            loop
+            item-class="basis-[85%] sm:basis-[56%] md:basis-[40%] lg:basis-[30%] pe-6"
           >
             <template #default="{ item }">
-              <UiAppCard class="h-full">
-                <blockquote class="space-y-4">
-                  <p class="text-base leading-relaxed text-ink">
-                    « {{ item.body }} »
-                  </p>
-                  <footer class="text-xs text-ink-muted flex items-center gap-2 pt-2 border-t border-line">
-                    <span class="text-ink font-medium">{{ item.authorName }}</span>
-                    <span v-if="item.authorRole">— {{ item.authorRole }}</span>
-                    <span class="text-gold ml-auto">{{ item.rating }}/5</span>
-                  </footer>
-                </blockquote>
+              <UiAppCard
+                class="h-[210px] w-full flex flex-col"
+                body-class="h-full flex flex-col justify-between gap-4 p-6 overflow-hidden"
+              >
+                <p class="text-sm leading-relaxed text-ink line-clamp-4">
+                  « {{ item.body }} »
+                </p>
+                <div class="text-xs text-ink-muted flex items-center gap-2 pt-3 border-t border-line shrink-0">
+                  <span class="text-ink font-medium truncate">{{ item.authorName }}</span>
+                  <span v-if="item.authorRole" class="truncate">— {{ item.authorRole }}</span>
+                  <span class="text-gold ml-auto shrink-0">{{ item.rating }}/5</span>
+                </div>
               </UiAppCard>
             </template>
           </UiAppCarousel>
 
           <UiAppCarousel
-            :items="testimonials"
+            :items="loopedTestimonials"
             direction="backward"
             :speed="0.32"
             :dots="false"
-            item-class="basis-[85%] sm:basis-[60%] md:basis-[44%] lg:basis-[34%] pe-8"
+            loop
+            item-class="basis-[85%] sm:basis-[56%] md:basis-[40%] lg:basis-[30%] pe-6"
           >
             <template #default="{ item }">
-              <UiAppCard class="h-full">
-                <blockquote class="space-y-4">
-                  <p class="text-base leading-relaxed text-ink">
-                    « {{ item.body }} »
-                  </p>
-                  <footer class="text-xs text-ink-muted flex items-center gap-2 pt-2 border-t border-line">
-                    <span class="text-ink font-medium">{{ item.authorName }}</span>
-                    <span v-if="item.authorRole">— {{ item.authorRole }}</span>
-                    <span class="text-gold ml-auto">{{ item.rating }}/5</span>
-                  </footer>
-                </blockquote>
+              <UiAppCard
+                class="h-[210px] w-full flex flex-col"
+                body-class="h-full flex flex-col justify-between gap-4 p-6 overflow-hidden"
+              >
+                <p class="text-sm leading-relaxed text-ink line-clamp-4">
+                  « {{ item.body }} »
+                </p>
+                <div class="text-xs text-ink-muted flex items-center gap-2 pt-3 border-t border-line shrink-0">
+                  <span class="text-ink font-medium truncate">{{ item.authorName }}</span>
+                  <span v-if="item.authorRole" class="truncate">— {{ item.authorRole }}</span>
+                  <span class="text-gold ml-auto shrink-0">{{ item.rating }}/5</span>
+                </div>
               </UiAppCard>
             </template>
           </UiAppCarousel>

@@ -20,7 +20,7 @@ export const testimonialSubmitSchema = z.object({
     .string()
     .trim()
     .min(15, 'Le témoignage est trop court (15 caractères minimum).')
-    .max(1500, 'Le témoignage est trop long.'),
+    .max(220, 'Le témoignage est limité à 220 caractères.'),
   inviteToken: z.string().trim().max(128).optional(),
   website: z.string().max(200).optional().default(''),
   startedAt: z.number().int().positive(),

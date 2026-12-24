@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir, unlink, access } from 'node:fs/promises'
+import { access, unlink } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import sharp from 'sharp'
+import { upsertMediaBlob } from '../repositories/mediaRepository'
 import { ValidationError } from './errors'
 
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
@@ -42,17 +43,21 @@ export async function saveUploadedImage(
     throw new ValidationError('Impossible de lire les dimensions de l’image.')
   }
 
-  const uploadDir = getUploadDir()
-  await mkdir(uploadDir, { recursive: true })
-
   const filename = `${randomUUID()}.webp`
-  const targetPath = join(uploadDir, filename)
-
-  const info = await sharp(buffer)
+  const { data: webpBuffer, info } = await sharp(buffer)
     .rotate()
     .resize({ width: maxWidth, withoutEnlargement: true })
-    .webp({ quality: 84 })
-    .toFile(targetPath)
+    .webp({ quality: 82 })
+    .toBuffer({ resolveWithObject: true })
+
+  await upsertMediaBlob({
+    filename,
+    mimeType: 'image/webp',
+    data: webpBuffer,
+    width: info.width,
+    height: info.height,
+    sizeBytes: webpBuffer.byteLength,
+  })
 
   return {
     filename,

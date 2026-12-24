@@ -68,7 +68,12 @@ async function submit() {
           <span class="text-xs text-gold">{{ form.rating }} / 5</span>
         </div>
       </UiAppField>
-      <UiAppField label="Ton retour" name="body" for-id="testi-body">
+      <UiAppField
+        label="Ton retour"
+        name="body"
+        for-id="testi-body"
+        :hint="`${form.body.length} / 220 caractères`"
+      >
         <UiAppTextarea id="testi-body" v-model="form.body" :rows="4" />
       </UiAppField>
       <UiAppAlert v-if="errorMessage" color="error" :description="errorMessage" />
